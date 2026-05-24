@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BehaviorShield — Live Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dash-body">
+
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-shield">⬡</span>
+      <span>BehaviorShield</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="snav active" data-panel="overview">
+        <span class="snav-icon">◉</span> Overview
+      </a>
+      <a href="#" class="snav" data-panel="behavior">
+        <span class="snav-icon">〰</span> Behavioral Monitor
+      </a>
+      <a href="#" class="snav" data-panel="documents">
+        <span class="snav-icon">📄</span> Document Forensics
+      </a>
+      <a href="#" class="snav" data-panel="compliance">
+        <span class="snav-icon">⚖</span> Compliance MAPs
+      </a>
+      <a href="#" class="snav" data-panel="sessions">
+        <span class="snav-icon">🔗</span> Active Sessions
+      </a>
+    </nav>
+    <div class="sidebar-status">
+      <div class="sys-status">
+        <span class="status-dot green"></span>
+        <span>System Online</span>
+      </div>
+      <div class="sys-status">
+        <span class="status-dot green"></span>
+        <span>DP Layer Active</span>
+      </div>
+      <div class="sys-status">
+        <span class="status-dot yellow"></span>
+        <span>2 Pending Reviews</span>
+      </div>
+    </div>
+    <a href="index.html" class="sidebar-back">← Back to Site</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main">
+
+    <!-- TOPBAR -->
+    <div class="dash-topbar">
+      <div class="topbar-left">
+        <h2 id="panelTitle">System Overview</h2>
+        <span class="topbar-time" id="topbarTime"></span>
+      </div>
+      <div class="topbar-right">
+        <div class="alert-bell" id="alertBell">
+          🔔 <span class="alert-count" id="alertCount">0</span>
+        </div>
+        <div class="threat-level" id="threatLevel">
+          <span class="tl-dot green"></span>
+          <span>Threat: LOW</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERVIEW PANEL -->
+    <div class="panel active" id="panel-overview">
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Active Sessions</div>
+          <div class="kpi-val" id="kpiSessions">247</div>
+          <div class="kpi-delta green">+12 in last hour</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Avg Trust Score</div>
+          <div class="kpi-val" id="kpiTrust">92.4</div>
+          <div class="kpi-delta green">↑ 0.8 from baseline</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Fraud Flags Today</div>
+          <div class="kpi-val red" id="kpiFraud">3</div>
+          <div class="kpi-delta red">2 behavioral, 1 doc</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Docs Scanned</div>
+          <div class="kpi-val" id="kpiDocs">89</div>
+          <div class="kpi-delta">87 clean, 2 flagged</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">MAPs Generated</div>
+          <div class="kpi-val" id="kpiMaps">14</div>
+          <div class="kpi-delta">All routed</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Blocked Sessions</div>
+          <div class="kpi-val red" id="kpiBlocked">1</div>
+          <div class="kpi-delta red">High anomaly score</div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-card">
+          <div class="chart-title">Trust Score Distribution (Last 24h)</div>
+          <canvas id="trustChart" height="160"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Anomaly Events Timeline</div>
+          <canvas id="anomalyChart" height="160"></canvas>
+        </div>
+      </div>
+
+      <div class="recent-events">
+        <div class="re-title">Recent Security Events</div>
+        <table class="events-table">
+          <thead>
+            <tr><th>Time</th><th>User ID</th><th>Event</th><th>Score</th><th>Action</th></tr>
+          </thead>
+          <tbody id="eventsBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BEHAVIOR PANEL -->
+    <div class="panel" id="panel-behavior">
+      <div class="beh-dash">
+        <div class="beh-left">
+          <div class="live-score-card">
+            <div class="lsc-label">Live Session Trust Score</div>
+            <div class="lsc-value" id="liveScore">94.2</div>
+            <div class="lsc-status safe" id="liveStatus">SECURE</div>
+            <div class="lsc-bars">
+              <div class="lbar">
+                <span>Keystroke Dynamics</span>
+                <div class="lbar-track"><div class="lbar-fill" id="bar-keystroke" style="width:91%"></div></div>
+                <span class="lbar-val" id="val-keystroke">91%</span>
+              </div>
+              <div class="lbar">
+                <span>Mouse Velocity</span>
+                <div class="lbar-track"><div class="lbar-fill" id="bar-mouse" style="width:87%"></div></div>
+                <span class="lbar-val" id="val-mouse">87%</span>
+              </div>
+              <div class="lbar">
+                <span>Touch Pressure</span>
+                <div class="lbar-track"><div class="lbar-fill" id="bar-touch" style="width:95%"></div></div>
+                <span class="lbar-val" id="val-touch">95%</span>
+              </div>
+              <div class="lbar">
+                <span>Scroll Pattern</span>
+                <div class="lbar-track"><div class="lbar-fill" id="bar-scroll" style="width:88%"></div></div>
+                <span class="lbar-val" id="val-scroll">88%</span>
+              </div>
+              <div class="lbar">
+                <span>Cursor Acceleration</span>
+                <div class="lbar-track"><div class="lbar-fill" id="bar-cursor" style="width:93%"></div></div>
+                <span class="lbar-val" id="val-cursor">93%</span>
+              </div>
+            </div>
+          </div>
+          <div class="dp-info">
+            <div class="dp-badge">ε = 0.5</div>
+            <p>Differential Privacy Active — Laplace Mechanism applied to all transmitted scores.</p>
+          </div>
+        </div>
+        <div class="beh-right">
+          <div class="chart-card full">
+            <div class="chart-title">Behavioral Anomaly Score — Live Feed</div>
+            <canvas id="behaviorChart" height="200"></canvas>
+          </div>
+          <div class="sim-controls">
+            <div class="sim-title">Simulate Attack Scenario</div>
+            <div class="sim-buttons">
+              <button class="sim-btn safe-btn" id="simSafe">Normal User</button>
+              <button class="sim-btn warn-btn" id="simWarn">Suspicious Activity</button>
+              <button class="sim-btn danger-btn" id="simAttack">Account Takeover</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCUMENTS PANEL -->
+    <div class="panel" id="panel-documents">
+      <div class="doc-dash">
+        <div class="doc-upload-area" id="docUploadArea">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">Drop PDF for forensic analysis</div>
+          <div class="upload-sub">or click to simulate a document scan</div>
+          <input type="file" id="docFileInput" accept=".pdf" style="display:none">
+          <button class="btn-primary" id="simulateScan">Simulate Document Scan</button>
+        </div>
+        <div class="doc-results" id="docResults" style="display:none">
+          <!-- filled by JS -->
+        </div>
+      </div>
+      <div class="doc-history">
+        <div class="re-title">Recent Document Scans</div>
+        <table class="events-table">
+          <thead>
+            <tr><th>Document</th><th>Type</th><th>Forgery Score</th><th>Findings</th><th>Status</th></tr>
+          </thead>
+          <tbody id="docHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COMPLIANCE PANEL -->
+    <div class="panel" id="panel-compliance">
+      <div class="comp-dash">
+        <div class="comp-generate">
+          <div class="cg-title">Generate Compliance MAP</div>
+          <div class="cg-inputs">
+            <select id="compFindingType" class="cg-select">
+              <option value="timestamp">Timestamp Inconsistency</option>
+              <option value="font">Font Mismatch</option>
+              <option value="metadata">Metadata Tampering</option>
+              <option value="behavioral">Behavioral Anomaly</option>
+              <option value="takeover">Account Takeover Attempt</option>
+            </select>
+            <button class="btn-primary" id="generateMAP">Generate MAP →</button>
+          </div>
+          <div class="map-output" id="mapOutput">
+            <div class="map-placeholder">Select a finding type and click Generate MAP to create a compliance report.</div>
+          </div>
+        </div>
+        <div class="comp-history">
+          <div class="re-title">Generated MAPs (Today)</div>
+          <div class="map-list" id="mapList">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SESSIONS PANEL -->
+    <div class="panel" id="panel-sessions">
+      <div class="sessions-grid" id="sessionsGrid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

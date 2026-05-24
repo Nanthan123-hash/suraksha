@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BehaviorShield — Behavioral Biometric Authentication</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="logo-shield">⬡</span>
+      <span>BehaviorShield</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#compliance">Compliance</a>
+      <a href="#demo">Demo</a>
+      <a href="dashboard.html" class="nav-cta">Live Dashboard →</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#features">Features</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#compliance">Compliance</a>
+    <a href="#demo">Demo</a>
+    <a href="dashboard.html">Live Dashboard</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <canvas id="particleCanvas"></canvas>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span>
+      Real-Time Anomaly Detection · Agentic Compliance Intelligence
+    </div>
+    <h1 class="hero-title">
+      Fraud Stops<br/>
+      <span class="accent-text">Before</span> It Starts.
+    </h1>
+    <p class="hero-sub">
+      BehaviorShield continuously authenticates users through behavioral biometrics and detects forged documents — all with on-device AI that never exposes raw biometric data.
+    </p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn-primary">See Live Demo</a>
+      <a href="dashboard.html" class="btn-secondary">View Dashboard</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">₹1.5L Cr</span>
+        <span class="stat-label">Annual fraud cost in Indian banking</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">&lt;5 min</span>
+        <span class="stat-label">Document verification (vs 3–7 days)</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">ε = 0.5</span>
+        <span class="stat-label">Differential privacy budget</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="shield-container">
+      <div class="shield-ring ring-1"></div>
+      <div class="shield-ring ring-2"></div>
+      <div class="shield-ring ring-3"></div>
+      <div class="shield-core">
+        <div class="score-label">Trust Score</div>
+        <div class="score-value" id="heroScore">94.7</div>
+        <div class="score-status safe">SECURE</div>
+        <div class="score-bars">
+          <div class="sb"><span>Keystroke</span><div class="bar-track"><div class="bar-fill" style="--w:91%"></div></div></div>
+          <div class="sb"><span>Mouse</span><div class="bar-track"><div class="bar-fill" style="--w:87%"></div></div></div>
+          <div class="sb"><span>Touch</span><div class="bar-track"><div class="bar-fill" style="--w:96%"></div></div></div>
+          <div class="sb"><span>Scroll</span><div class="bar-track"><div class="bar-fill" style="--w:89%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label">THE PROBLEM</div>
+    <h2>Why Existing Banking<br/>Security Is Broken</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="pcard-icon">🔑</div>
+        <h3>Stolen Credentials</h3>
+        <p>Passwords and OTPs verify identity <em>once</em> at login. Once an attacker has valid credentials, the session is theirs — forever.</p>
+        <div class="pcard-stat">73% of account takeovers use valid credentials</div>
+      </div>
+      <div class="problem-card">
+        <div class="pcard-icon">📄</div>
+        <h3>Document Forgery</h3>
+        <p>Forged land records, bank statements, and income proofs look legitimate to the human eye. Manual review misses pixel-level tampering.</p>
+        <div class="pcard-stat">3–7 business days for manual document verification</div>
+      </div>
+      <div class="problem-card">
+        <div class="pcard-icon">🕐</div>
+        <h3>Reactive Detection</h3>
+        <p>Most fraud systems analyze transactions <em>after</em> money has moved. The damage is done before any alert fires.</p>
+        <div class="pcard-stat">Average detection delay: 48 hours post-fraud</div>
+      </div>
+      <div class="problem-card">
+        <div class="pcard-icon">🛡️</div>
+        <h3>Privacy Violations</h3>
+        <p>Biometric systems that centralize raw behavioral data create massive privacy liabilities and violate India's DPDP Act 2023.</p>
+        <div class="pcard-stat">Central biometric storage = catastrophic breach risk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-label">HOW IT WORKS</div>
+    <h2>Three Layers of<br/>Intelligent Protection</h2>
+    <div class="layers-wrap">
+
+      <div class="layer-card">
+        <div class="layer-num">01</div>
+        <div class="layer-content">
+          <h3>Behavioral Biometric Engine</h3>
+          <p>JavaScript event listeners silently capture how — not what — you interact with the banking portal. Keystroke rhythm, mouse velocity, touch pressure, and scroll dynamics build a unique behavioral fingerprint.</p>
+          <div class="layer-tech">
+            <span>TensorFlow.js</span>
+            <span>Autoencoder Neural Network</span>
+            <span>On-Device Inference</span>
+          </div>
+          <div class="layer-flow">
+            <div class="flow-step">Capture Events</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Local Inference</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">DP Score</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Decision</div>
+          </div>
+        </div>
+        <div class="layer-visual beh-visual">
+          <div class="beh-signal" id="behaviorSignal"></div>
+        </div>
+      </div>
+
+      <div class="layer-card">
+        <div class="layer-num">02</div>
+        <div class="layer-content">
+          <h3>Document Fraud Detection</h3>
+          <p>Uploaded PDFs are forensically scanned using PyMuPDF for font inconsistencies, timestamp contradictions, copy-paste artifacts, metadata mismatches, and OCR anomalies — producing a forgery confidence score in under 5 minutes.</p>
+          <div class="layer-tech">
+            <span>PyMuPDF</span>
+            <span>OCR Analysis</span>
+            <span>Metadata Forensics</span>
+          </div>
+          <div class="layer-flow">
+            <div class="flow-step">PDF Upload</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Font/Metadata Scan</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Forgery Score</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Route Alert</div>
+          </div>
+        </div>
+        <div class="layer-visual doc-visual">
+          <div class="doc-scanner">
+            <div class="doc-page">
+              <div class="doc-line"></div>
+              <div class="doc-line w60"></div>
+              <div class="doc-line"></div>
+              <div class="doc-line w80"></div>
+              <div class="doc-line w40 flagged"></div>
+              <div class="doc-line"></div>
+              <div class="doc-line w70"></div>
+            </div>
+            <div class="scan-beam" id="scanBeam"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer-card">
+        <div class="layer-num">03</div>
+        <div class="layer-content">
+          <h3>Agentic Compliance Intelligence</h3>
+          <p>When fraud is detected, the AI agent automatically generates Measurable Action Points mapped to RBI KYC Master Directions and routes the case to the correct department — KYC, Fraud Investigation, Risk Management, or Loan Verification.</p>
+          <div class="layer-tech">
+            <span>Claude API</span>
+            <span>RBI Regulation Mapping</span>
+            <span>Auto-Routing</span>
+          </div>
+          <div class="layer-flow">
+            <div class="flow-step">Fraud Flag</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">RBI Lookup</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">MAPs Generated</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Dept. Routed</div>
+          </div>
+        </div>
+        <div class="layer-visual comp-visual">
+          <div class="comp-box">
+            <div class="comp-row"><span class="comp-icon">⚠</span><span>Timestamp mismatch detected</span></div>
+            <div class="comp-row"><span class="comp-icon">📋</span><span>RBI KYC Dir. §38 mapped</span></div>
+            <div class="comp-row"><span class="comp-icon">✓</span><span>4 MAPs generated</span></div>
+            <div class="comp-row"><span class="comp-icon">→</span><span>Routed: Fraud Unit</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-label">FEATURES</div>
+    <h2>Everything Built In.<br/>Nothing Compromised.</h2>
+    <div class="features-grid">
+      <div class="feat">
+        <div class="feat-icon">🧠</div>
+        <h4>Continuous Authentication</h4>
+        <p>Authentication doesn't stop at login. The system validates every interaction throughout the session.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔒</div>
+        <h4>On-Device AI</h4>
+        <p>TensorFlow.js runs the autoencoder entirely in the browser. Raw biometric signals never touch the server.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🌀</div>
+        <h4>Differential Privacy</h4>
+        <p>Google DP library with Laplace mechanism (ε=0.5) — the same standard used by Apple and Google.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">📊</div>
+        <h4>Real-Time Risk Scoring</h4>
+        <p>Anomaly scores update live and trigger allow, challenge, or block decisions in milliseconds.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🏧</div>
+        <h4>Offline ATM Inference</h4>
+        <p>TFLite Micro on ARM Cortex-M4 enables the same behavioral AI at ATM terminals with zero internet required.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">⚖️</div>
+        <h4>DPDP Act 2023 Compliant</h4>
+        <p>Designed for data minimization, purpose limitation, and storage limitation from the ground up.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔍</div>
+        <h4>PDF Forensics</h4>
+        <p>Font inconsistencies, invisible edits, copy-paste artifacts, and timestamp conflicts all detected automatically.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🤖</div>
+        <h4>Agentic Compliance</h4>
+        <p>Claude API generates RBI-mapped action points and routes cases to the right department automatically.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔌</div>
+        <h4>XFS ATM Middleware</h4>
+        <p>Plug-in integration with NCR and Diebold Nixdorf machines. No ATM replacement needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+  <div class="container">
+    <div class="section-label">ARCHITECTURE</div>
+    <h2>Full System Architecture</h2>
+    <div class="arch-tabs">
+      <button class="arch-tab active" data-tab="software">Software Stack</button>
+      <button class="arch-tab" data-tab="hardware">Hardware Stack</button>
+      <button class="arch-tab" data-tab="privacy">Privacy Layer</button>
+    </div>
+
+    <div class="arch-panel active" id="tab-software">
+      <div class="arch-diagram">
+        <div class="arch-col">
+          <div class="arch-layer frontend">
+            <div class="arch-layer-label">FRONTEND</div>
+            <div class="arch-items">
+              <div class="arch-item">React UI</div>
+              <div class="arch-item">JS Event Listeners</div>
+              <div class="arch-item">TensorFlow.js</div>
+              <div class="arch-item">Google DP Library</div>
+            </div>
+          </div>
+          <div class="arch-arrow-down">↓ Privacy Score Only</div>
+          <div class="arch-layer backend">
+            <div class="arch-layer-label">BACKEND (Flask)</div>
+            <div class="arch-items">
+              <div class="arch-item">Session Validation</div>
+              <div class="arch-item">Baseline Comparison</div>
+              <div class="arch-item">Decision Engine</div>
+              <div class="arch-item">PyMuPDF Forensics</div>
+            </div>
+          </div>
+          <div class="arch-arrow-down">↓ Fraud Alert</div>
+          <div class="arch-layer agent">
+            <div class="arch-layer-label">AGENTIC COMPLIANCE</div>
+            <div class="arch-items">
+              <div class="arch-item">Claude API</div>
+              <div class="arch-item">RBI Regulation DB</div>
+              <div class="arch-item">MAP Generator</div>
+              <div class="arch-item">Department Router</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-panel" id="tab-hardware">
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="hw-icon">🔲</div>
+          <h4>ARM Cortex-M4 MCU</h4>
+          <p>TFLite Micro inference engine. Powers ATM behavioral analysis fully offline.</p>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">👆</div>
+          <h4>Capacitive Touchpad</h4>
+          <p>I2C interface. Captures touch pressure patterns for biometric profiling.</p>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">⌨</div>
+          <h4>UART Keyboard Interface</h4>
+          <p>Reads keystroke timing from ATM keyboard matrix in real-time.</p>
+        </div>
+        <div class="hw-card">
+          <div class="hw-icon">🏧</div>
+          <h4>XFS ATM Middleware</h4>
+          <p>Compatible with NCR & Diebold Nixdorf. Plug-in peripheral, no ATM replacement.</p>
+        </div>
+        <div class="hw-card cost">
+          <div class="hw-icon">₹</div>
+          <h4>Total Prototype Cost</h4>
+          <p>ARM Cortex-M4 ₹1200 + Touchpad ₹250 + UART Module ₹150 + Misc ₹400</p>
+          <div class="hw-total">~₹2,000 total</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-panel" id="tab-privacy">
+      <div class="privacy-flow">
+        <div class="pf-step">
+          <div class="pf-num">1</div>
+          <div class="pf-text">
+            <h4>Raw Signal Capture</h4>
+            <p>Keystroke timing, mouse velocity, touch pressure captured via JS events.</p>
+          </div>
+        </div>
+        <div class="pf-connector"></div>
+        <div class="pf-step">
+          <div class="pf-num">2</div>
+          <div class="pf-text">
+            <h4>On-Device Inference</h4>
+            <p>TensorFlow.js autoencoder generates anomaly score. <strong>Nothing leaves device.</strong></p>
+          </div>
+        </div>
+        <div class="pf-connector"></div>
+        <div class="pf-step">
+          <div class="pf-num">3</div>
+          <div class="pf-text">
+            <h4>Differential Privacy</h4>
+            <p>Laplace mechanism at ε=0.5 applied to score. Raw data discarded after session.</p>
+          </div>
+        </div>
+        <div class="pf-connector"></div>
+        <div class="pf-step">
+          <div class="pf-num">4</div>
+          <div class="pf-text">
+            <h4>Privacy Score Transmitted</h4>
+            <p>Only a privacy-protected number is sent to the server. Score alone cannot reconstruct identity.</p>
+          </div>
+        </div>
+        <div class="pf-connector"></div>
+        <div class="pf-step">
+          <div class="pf-num">5</div>
+          <div class="pf-text">
+            <h4>Decision Returned</h4>
+            <p>Allow / Challenge / Block decision issued. Full DPDP Act 2023 compliance maintained.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section id="compliance">
+  <div class="container">
+    <div class="section-label">COMPLIANCE</div>
+    <h2>Built for India's<br/>Regulatory Framework</h2>
+    <div class="comp-split">
+      <div class="comp-list">
+        <div class="comp-item">
+          <div class="comp-badge">DPDP</div>
+          <div>
+            <h4>Digital Personal Data Protection Act 2023</h4>
+            <p>Data minimization, purpose limitation, storage limitation — all three principles enforced by architecture, not policy.</p>
+          </div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-badge">RBI</div>
+          <div>
+            <h4>RBI KYC Master Directions</h4>
+            <p>Fraud events automatically mapped to relevant sections. MAPs reference specific directive clauses.</p>
+          </div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-badge">RBI</div>
+          <div>
+            <h4>RBI Fraud Reporting Framework</h4>
+            <p>Automated compliance reports follow the prescribed fraud reporting format with traceable audit trails.</p>
+          </div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-badge">CERT</div>
+          <div>
+            <h4>RBI Cybersecurity Framework for Banks</h4>
+            <p>Behavioral anomaly detection aligns with mandatory SOC requirements and incident response protocols.</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-sample">
+        <div class="map-header">
+          <span class="map-dot red"></span>
+          <span>SAMPLE COMPLIANCE MAP OUTPUT</span>
+        </div>
+        <div class="map-finding">
+          <strong>Finding:</strong> Timestamp inconsistency in uploaded bank statement (Page 3, Line 7)
+        </div>
+        <div class="map-regulation">
+          <strong>RBI Mapping:</strong> KYC Master Direction Section 38 — Enhanced Due Diligence
+        </div>
+        <div class="map-actions">
+          <div class="map-action">
+            <span class="ma-num">1</span>
+            Request original statement from issuing bank
+          </div>
+          <div class="map-action">
+            <span class="ma-num">2</span>
+            Freeze high-risk loan processing pending review
+          </div>
+          <div class="map-action">
+            <span class="ma-num">3</span>
+            Escalate to Fraud Analysis Unit
+          </div>
+          <div class="map-action">
+            <span class="ma-num">4</span>
+            Trigger Enhanced Due Diligence workflow
+          </div>
+        </div>
+        <div class="map-routed">
+          Routed to: <strong>Fraud Investigation Unit</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USP TABLE -->
+<section id="usp">
+  <div class="container">
+    <div class="section-label">COMPETITIVE ADVANTAGE</div>
+    <h2>Why BehaviorShield Wins</h2>
+    <div class="table-wrap">
+      <table class="usp-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Traditional Banking</th>
+            <th class="highlight-col">BehaviorShield</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Password Protection</td><td class="check">✓</td><td class="check hl">✓</td></tr>
+          <tr><td>Continuous Session Auth</td><td class="cross">✗</td><td class="check hl">✓</td></tr>
+          <tr><td>Behavioral Biometrics</td><td class="partial">Rare</td><td class="check hl">✓</td></tr>
+          <tr><td>On-Device AI</td><td class="partial">Rare</td><td class="check hl">✓</td></tr>
+          <tr><td>Differential Privacy</td><td class="cross">✗</td><td class="check hl">✓</td></tr>
+          <tr><td>Automated Compliance Routing</td><td class="cross">✗</td><td class="check hl">✓</td></tr>
+          <tr><td>Fraud Detection Before Transaction</td><td class="partial">Limited</td><td class="check hl">✓</td></tr>
+          <tr><td>Offline ATM Inference</td><td class="cross">✗</td><td class="check hl">✓</td></tr>
+          <tr><td>Document Forensics</td><td class="partial">Partial</td><td class="check hl">Advanced</td></tr>
+          <tr><td>DPDP Act Compliance</td><td class="partial">Partial</td><td class="check hl">Full</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="container">
+    <div class="section-label">INTERACTIVE DEMO</div>
+    <h2>See BehaviorShield<br/>In Action</h2>
+    <div class="demo-scenarios">
+      <div class="scenario-tabs">
+        <button class="stab active" data-scenario="genuine">Genuine User</button>
+        <button class="stab" data-scenario="attacker">Stolen Credentials</button>
+        <button class="stab" data-scenario="document">Forged Document</button>
+      </div>
+
+      <div class="scenario-content" id="scenarioDisplay">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+    <div class="demo-cta">
+      <p>Ready to see the full real-time dashboard?</p>
+      <a href="dashboard.html" class="btn-primary">Open Live Dashboard →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="container">
+    <div class="section-label">MARKET OPPORTUNITY</div>
+    <h2>A ₹18,000 Crore<br/>Problem Waiting to Be Solved</h2>
+    <div class="market-grid">
+      <div class="market-card tam">
+        <div class="mc-label">TAM</div>
+        <div class="mc-value">$74B</div>
+        <div class="mc-desc">Global banking cybersecurity market</div>
+      </div>
+      <div class="market-card sam">
+        <div class="mc-label">SAM</div>
+        <div class="mc-value">₹18,000 Cr</div>
+        <div class="mc-desc">Indian banking fraud prevention market</div>
+      </div>
+      <div class="market-card som">
+        <div class="mc-label">SOM</div>
+        <div class="mc-value">₹250–500 Cr</div>
+        <div class="mc-desc">Pilot deployment across Indian PSU banks</div>
+      </div>
+    </div>
+    <div class="revenue-streams">
+      <h3>Revenue Streams</h3>
+      <div class="rev-grid">
+        <div class="rev-item"><div class="rev-icon">☁</div><h4>SaaS Licensing</h4><p>Annual per-bank subscription</p></div>
+        <div class="rev-item"><div class="rev-icon">⚡</div><h4>API Usage Billing</h4><p>Per authentication request</p></div>
+        <div class="rev-item"><div class="rev-icon">📋</div><h4>Compliance Package</h4><p>Premium compliance intelligence module</p></div>
+        <div class="rev-item"><div class="rev-icon">🏧</div><h4>ATM Security Module</h4><p>Hardware deployment licensing</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack">
+  <div class="container">
+    <div class="section-label">TECHNOLOGY STACK</div>
+    <h2>Built With the Best Tools</h2>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="stack-icon">⚛</div><span>React</span></div>
+      <div class="stack-item"><div class="stack-icon">🧠</div><span>TensorFlow.js</span></div>
+      <div class="stack-item"><div class="stack-icon">🔋</div><span>TFLite Micro</span></div>
+      <div class="stack-item"><div class="stack-icon">🐍</div><span>Flask</span></div>
+      <div class="stack-item"><div class="stack-icon">🔐</div><span>Google DP</span></div>
+      <div class="stack-item"><div class="stack-icon">📄</div><span>PyMuPDF</span></div>
+      <div class="stack-item"><div class="stack-icon">🤖</div><span>Claude API</span></div>
+      <div class="stack-item"><div class="stack-icon">💻</div><span>ARM Cortex-M4</span></div>
+      <div class="stack-item"><div class="stack-icon">🔌</div><span>XFS Middleware</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE SCOPE -->
+<section id="future">
+  <div class="container">
+    <div class="section-label">FUTURE ROADMAP</div>
+    <h2>What Comes Next</h2>
+    <div class="roadmap">
+      <div class="rm-item">
+        <div class="rm-dot active"></div>
+        <div class="rm-content">
+          <div class="rm-phase">Phase 1 — Current</div>
+          <h4>Core Platform</h4>
+          <p>Behavioral biometrics, document forensics, and agentic compliance intelligence for browser banking portals.</p>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot"></div>
+        <div class="rm-content">
+          <div class="rm-phase">Phase 2 — Q2 2025</div>
+          <h4>ATM Rollout</h4>
+          <p>Full hardware deployment across Canara Bank ATM network using XFS middleware integration.</p>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot"></div>
+        <div class="rm-content">
+          <div class="rm-phase">Phase 3 — Q4 2025</div>
+          <h4>Federated Learning</h4>
+          <p>Cross-bank fraud intelligence sharing using federated learning — no raw data leaves any institution.</p>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot"></div>
+        <div class="rm-content">
+          <div class="rm-phase">Phase 4 — 2026</div>
+          <h4>UPI & Voice Biometrics</h4>
+          <p>Gait analysis, voice biometrics, deepfake detection, blockchain audit trails, and UPI behavioral security.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Fraud Prevented.<br/>Privacy Protected.</h2>
+      <p>Explore the live dashboard to see BehaviorShield's real-time anomaly detection and compliance engine in action.</p>
+      <a href="dashboard.html" class="btn-primary large">Open Live Dashboard →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-shield">⬡</span> BehaviorShield</div>
+        <p>Privacy-preserving behavioral fraud prevention for Indian banking.</p>
+        <div class="footer-badges">
+          <span>DPDP Act 2023</span>
+          <span>RBI Compliant</span>
+          <span>ε = 0.5 DP</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h5>Platform</h5>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="footer-links">
+        <h5>Technology</h5>
+        <a href="#stack">Tech Stack</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#usp">USP Comparison</a>
+        <a href="#market">Market</a>
+      </div>
+      <div class="footer-links">
+        <h5>Team</h5>
+        <p style="color:var(--muted);font-size:0.85rem;">SRMIST Kattankulathur</p>
+        <p style="color:var(--muted);font-size:0.85rem;">Team Nyquist Nexus</p>
+        <p style="color:var(--muted);font-size:0.85rem;">Hackathon Submission 2025</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 BehaviorShield — Team Nyquist Nexus, SRMIST</span>
+      <span>Built for banking security, powered by edge AI</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
